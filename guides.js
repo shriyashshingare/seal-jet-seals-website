@@ -2,7 +2,7 @@
 const TYPES={
 'piston-seals':{s:'Sits on the piston and stops oil or air passing from one side of it to the other.',
  sit:'The seal sits in a groove cut into the piston and presses outward against the cylinder bore. When pressure rises on one side, it pushes the seal harder against the bore, so the seal works better as the load grows.',
- how:'Single-acting cylinders are pushed one way, so their piston seal needs to hold pressure from one side only. Double-acting cylinders are pushed both ways and need a seal, or a pair of seals, that holds from both sides. Tell us which one you have, because the shapes are different.',
+ how:'Single-acting cylinders are pushed one way, so their piston seal needs to hold pressure from one side only. Double-acting cylinders are pushed both ways and need a seal, or a pair of seals, that holds from both sides. Tell us which one you have, because the profiles are different.',
  pick:[['One-piece lip seals','A simple choice for a single-acting piston.'],['A hard ring over a rubber ring','The rubber pushes the hard ring against the bore. Friction is low, and it can hold pressure from both sides.'],['Sets with support rings','Extra rings beside the seal stop it being pushed into the gap when the pressure is high.']],
  fail:['The cylinder creeps down when it should hold a load','The machine is slower or weaker than it used to be','Oil passes from one port to the other when the piston is held at its end stop'],
  size:'Measure the cylinder bore, then the diameter at the bottom of the groove in the piston, then the width of the groove.',mats:['pu','hpu','ptfe-40-bronze','nbr']},
@@ -21,7 +21,7 @@ const TYPES={
 'shaft-seals':{s:'Seals around a turning shaft, to keep oil or grease in and dust out.',
  sit:'The outside of the seal is fixed in the housing. A thin lip touches the shaft while it turns. You find them on gearboxes, pumps, motors, rollers and wheel hubs.',
  how:'The lip runs on a film of oil thinner than a hair. Heat is the main enemy: the faster the shaft and the larger its diameter, the hotter the lip gets. That is why we ask for the speed as well as the size.',
- pick:[['One lip','Keeps oil or grease in where the outside is clean.'],['Two lips','The second lip keeps out dust and splashes.'],['Special shapes','For large shafts, two fluids, or a housing that does not match a standard size.']],
+ pick:[['One lip','Keeps oil or grease in where the outside is clean.'],['Two lips','The second lip keeps out dust and splashes.'],['Special profiles','For large shafts, two fluids, or a housing that does not match a standard size.']],
  fail:['Oil thrown around the shaft','A hard, shiny or cracked lip, which points to heat','A groove worn into the shaft where the lip runs'],
  size:'Measure the shaft, the bore of the housing and the depth of the seat. Add the speed in turns per minute.',mats:['nbr','hnbr','fkm','ptfe-25-carbon']},
 'static-seals':{s:'Seals two parts that do not move against each other, such as a flange, a cover or a plug.',
@@ -45,7 +45,7 @@ const TYPES={
 'v-rings':{s:'Turns with the shaft and rubs lightly on a flat face, to keep dirt and splashes out.',
  sit:'A V-ring is stretched over the shaft and grips it. A soft lip touches a flat face, such as the side of a housing or a bearing cover. The shaft and the ring turn together and the face stays still.',
  how:'It works like a shield. It throws dirt and water outward as it turns, and is often placed in front of a shaft seal to protect it. It is not made to hold pressure.',
- pick:[['For dust and splashes','A V-ring alone in front of a bearing.'],['For heavy dirt','A V-ring in front of a radial shaft seal.'],['For special fluids or heat','The same shape in another rubber.']],
+ pick:[['For dust and splashes','A V-ring alone in front of a bearing.'],['For heavy dirt','A V-ring in front of a radial shaft seal.'],['For special fluids or heat','The same profile in another rubber.']],
  fail:['A lip that no longer touches the face','A ring that slips on the shaft','Dirt or water behind the ring'],
  size:'Measure the shaft, the space along the shaft up to the flat face, and the outside diameter that is free around it.',mats:['nbr','fkm','epdm','pu']},
 'rotary-slide-seals':{s:'Seals parts that turn or swivel slowly while they hold pressure.',
@@ -54,10 +54,10 @@ const TYPES={
  pick:[['Seal on the outside','The ring rubs against a bore.'],['Seal on the inside','The ring rubs against a shaft.'],['Fillers in the PTFE','Carbon or bronze is added for wear. The choice depends on the fluid and the surface.']],
  fail:['Oil passing between channels in a swivel joint','A swivel that has become hard to turn','A groove worn into the metal part'],
  size:'Measure the outside diameter, the inside diameter and the width of the groove. Tell us which part turns, how fast, and the pressure.',mats:['ptfe-25-carbon','ptfe-40-bronze','ptfe-plus','pu']},
-'other-dynamic-seals':{s:'Special shapes for moving parts that a standard seal does not fit.',
- sit:'Some machines need a seal that does not belong to one family: a cover, a flange ring, a combined seal and guide, or a shape the machine maker designed for one job.',
- how:'We turn seals from a tube of material, so a special shape does not need its own mould. If your old seal does not look like anything on this website, that is not a problem. Send it to us, or send a photo.',
- pick:[['A shape from our range','Compare your seal with the drawings.'],['A copy of your seal','Send the old one, even if it is damaged.'],['A new design','Tell us the space, the movement, the pressure and the fluid.']],
+'other-dynamic-seals':{s:'Special profiles for moving parts that a standard seal does not fit.',
+ sit:'Some machines need a seal that does not belong to one family: a cover, a flange ring, a combined seal and guide, or a profile the machine maker designed for one job.',
+ how:'We turn seals from a tube of material, so a special profile does not need its own mould. If your old seal does not look like anything on this website, that is not a problem. Send it to us, or send a photo.',
+ pick:[['A profile from our range','Compare your seal with the drawings.'],['A copy of your seal','Send the old one, even if it is damaged.'],['A new design','Tell us the space, the movement, the pressure and the fluid.']],
  fail:['The original part is no longer sold','The maker can only offer a full kit','The standard part keeps failing in this one place'],
  size:'Measure the space the seal sits in: outside, inside and width. A sketch by hand is fine.',mats:['pu','nbr','fkm','ptfe']}};
 
@@ -133,7 +133,7 @@ const EX=[
  'The seals become sticky and weak long before they are worn. The machine uses a water-glycol fluid.',
  ['What is the exact name of the fluid?','How hot is it at the cylinder?','Which material was used before?'],
  'The fluid holds a lot of water. Warm water can break down ordinary polyurethane. The seal does not wear out, it dissolves slowly.',
- 'Change the material and keep the shape. A polyurethane made for water is the first one to look at. If it is too hot for that, look at filled PTFE with a rubber ring that suits the fluid.',['rod-seals','piston-seals'],['hpu','ptfe-25-carbon'],'The same size in another material can be a completely different seal.'],
+ 'Change the material and keep the profile. A polyurethane made for water is the first one to look at. If it is too hot for that, look at filled PTFE with a rubber ring that suits the fluid.',['rod-seals','piston-seals'],['hpu','ptfe-25-carbon'],'The same size in another material can be a completely different seal.'],
 ['gearbox-shaft','An old gearbox with no spare seal','Shaft seal on an imported gearbox','machinery-water',
  'The shaft seal leaks. The maker no longer sells it, and the housing does not match a standard size.',
  ['What are the shaft, housing and depth?','How fast does the shaft turn?','Has the lip worn a groove into the shaft?'],
@@ -146,7 +146,7 @@ const EX=[
  'Use EPDM with a grease that has no mineral oil in it. If oil and steam are both present, look at TFE/P rubber.',['static-seals'],['epdm','teep-alfas'],'When you choose a material, count every fluid it meets, also the grease.']];
 
 const FAQ=[
-['What if I do not know the code?','Most people do not. Send a photo of the old seal beside a ruler, and tell us where it sits. We will look for the shape.'],
+['What if I do not know the code?','Most people do not. Send a photo of the old seal beside a ruler, and tell us where it sits. We will look for the profile.'],
 ['Can you make just one seal?','Yes. We turn one seal or a full series, and no mould is needed.'],
 ['How large can you go?','Up to 1,000 mm in diameter. For anything larger, please call us.'],
 ['Do I have to keep stock?','No. Every order is recorded in our ERP system, so the same seal can be made again when you need it.'],
