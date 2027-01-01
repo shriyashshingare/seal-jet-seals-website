@@ -95,3 +95,9 @@ html{scroll-padding-top:100px}
 .mts a{grid-template-columns:22px minmax(0,1fr);row-gap:2px}.mts a i{grid-row:1/3}.mts a span{grid-column:2}
 @media(min-width:701px){.rw{height:auto;min-height:31px}.rw>b{padding:3px 0}}
 .cta h2{overflow-wrap:break-word}@media(max-width:560px){.cta h2{font-size:26px}}
+/* the factory film */
+.fm{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:48px;margin-top:32px;align-items:center}.film{background:var(--ink);aspect-ratio:638/360;position:relative;scroll-margin-top:100px}.film iframe,.film img{display:block;width:100%;height:100%;border:0;object-fit:cover}.film a{display:block;height:100%}.film a span{position:absolute;left:20px;bottom:20px;background:var(--red);color:#fff;font-weight:600;padding:14px 22px}
+.fm .steps{grid-template-columns:1fr;gap:26px;margin-top:0}.fm .steps li{display:grid;grid-template-columns:48px 1fr;column-gap:10px}.fm .steps li::before{grid-row:1/3;margin:0}
+.scn{border-top:1px solid var(--line)}.scn button{display:grid;grid-template-columns:52px 1fr;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;font:16px/1.4 'IBM Plex Sans',Arial;color:var(--mut);cursor:pointer}.scn i{font-style:normal;font-weight:600;color:var(--red)}.scn b{display:block;color:var(--ink);font-size:18px;font-weight:600}.scn button:hover b{color:var(--red)}
+@media(max-width:900px){.fm{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media(min-width:901px) and (max-width:1180px){nav{gap:20px}nav a{font-size:16px}.logo img{height:60px}}
