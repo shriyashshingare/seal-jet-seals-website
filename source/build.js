@@ -1,6 +1,6 @@
 // Run "node build.js" in this folder. It writes one .html file per page into the folder above, which GitHub Pages serves.
 const fs=require('fs'),vm=require('vm'),path=require('path');process.chdir(__dirname);
-const OUT=path.join(__dirname,'..'),JS=["data.js","art.js","guides.js","size-check.js","site.js"];
+const OUT=path.join(__dirname,'..'),JS=["data.js","art.js","guides.js","size-check.js","quote-pdf.js","site.js"];
 const FONT='<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Saira+Semi+Condensed:wght@500;600&family=Share+Tech&display=swap">';
 const NOINDEX=true; // keeps search engines away from this sample. Set to false when it becomes the real website.
 for(const f of fs.readdirSync(OUT))if(f.endsWith('.html'))fs.unlinkSync(path.join(OUT,f));

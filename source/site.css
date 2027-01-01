@@ -103,3 +103,4 @@ html{scroll-padding-top:100px}
 @media(min-width:901px) and (max-width:1180px){nav{gap:20px}nav a{font-size:16px}.logo img{height:60px}}
 
 .ch.one{--g:0px;max-width:900px}.ch.one .rw>b{display:none}.ch.one .rw{padding-top:30px;height:auto}.ch.one .off .sw{opacity:.9}@media(max-width:700px){.ch.one .rw{margin:0}}
+#pdf{background:#fff;border:1px solid var(--line);padding:18px 20px 22px;margin-bottom:22px}#pdf h3{margin:0 0 6px}#pdf .btns{margin-top:14px}
