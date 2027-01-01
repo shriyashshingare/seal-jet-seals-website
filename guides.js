@@ -1,7 +1,7 @@
 /* The written guides. General sealing knowledge in plain words; numbers for materials come only from data.js. */
 const TYPES={
 'piston-seals':{s:'Sits on the piston and stops oil or air passing from one side of it to the other.',
- sit:'The seal sits in a groove cut into the piston and presses outward against the cylinder bore. When pressure rises on one side, it pushes the seal harder against the bore, so the seal works better as the load grows.',
+ sit:'The seal sits in a groove machined into the piston and presses outward against the cylinder bore. When pressure rises on one side, it pushes the seal harder against the bore, so the seal works better as the load grows.',
  how:'Single-acting cylinders are pushed one way, so their piston seal needs to hold pressure from one side only. Double-acting cylinders are pushed both ways and need a seal, or a pair of seals, that holds from both sides. Tell us which one you have, because the profiles are different.',
  pick:[['One-piece lip seals','A simple choice for a single-acting piston.'],['A hard ring over a rubber ring','The rubber pushes the hard ring against the bore. Friction is low, and it can hold pressure from both sides.'],['Sets with support rings','Extra rings beside the seal stop it being pushed into the gap when the pressure is high.']],
  fail:['The cylinder creeps down when it should hold a load','The machine is slower or weaker than it used to be','Oil passes from one port to the other when the piston is held at its end stop'],
@@ -26,7 +26,7 @@ const TYPES={
  size:'Measure the shaft, the bore of the housing and the depth of the seat. Add the speed in turns per minute.',mats:['nbr','hnbr','fkm','ptfe-25-carbon']},
 'static-seals':{s:'Seals two parts that do not move against each other, such as a flange, a cover or a plug.',
  sit:'The seal lies in a groove between two parts and is squeezed when they are closed. The squeeze makes the first seal, and pressure pushes it tighter into the corner of the groove.',
- how:'An O-ring has a round section. A D-ring has one flat side, so it does not roll or twist. An X-ring has four small lips and needs less squeeze. Static seals can also be made in special sections, for grooves that are not standard.',
+ how:'An O-ring has a round section. A D-ring has one flat side, so it does not roll or twist. An X-ring has four small lips and needs less squeeze. Static seals can also be manufactured in special sections, for grooves that are not standard.',
  pick:[['O-rings','The simplest answer for most covers, flanges and plugs.'],['D-rings','Where an O-ring twists or rolls out of its groove.'],['X-rings','Where you want less squeeze, or there is some slow movement.']],
  fail:['A ring that has gone flat and does not spring back','Nibbled edges, where the ring was pushed into the gap','A crack all round, often from ozone, age or heat'],
  size:'Measure the inside and outside diameter of the groove, and its width and depth. For an O-ring, the thickness of the old ring helps too.',mats:['nbr','epdm','fkm','ptfe']},
@@ -39,12 +39,12 @@ const TYPES={
 'backup-rings':{s:'Sits behind a seal and stops pressure pushing it into the gap.',
  sit:'There is always a small gap between moving parts. At high pressure a soft seal can be squeezed into that gap and nibbled away. The backup ring is harder. It closes the gap and gives the seal something solid to lean on.',
  how:'With pressure from one side, one ring goes on the side away from the pressure. With pressure from both sides, one ring goes on each side of the seal.',
- pick:[['Solid rings','The strongest support, where the groove can be opened.'],['Cut rings','Easier to fit in a closed groove.'],['Shaped rings','Made to match the back of the seal it supports.']],
+ pick:[['Solid rings','The strongest support, where the groove can be opened.'],['Cut rings','Easier to fit in a closed groove.'],['Shaped rings','Manufactured to match the back of the seal it supports.']],
  fail:['Small bites missing from the back edge of the seal','A thin skirt of material pulled out of the seal','Leaks that start only at high pressure'],
  size:'Measure the outside diameter, the inside diameter and the thickness. Tell us the seal it sits beside.',mats:['pom','ptfe','pa','peek']},
 'v-rings':{s:'Turns with the shaft and rubs lightly on a flat face, to keep dirt and splashes out.',
  sit:'A V-ring is stretched over the shaft and grips it. A soft lip touches a flat face, such as the side of a housing or a bearing cover. The shaft and the ring turn together and the face stays still.',
- how:'It works like a shield. It throws dirt and water outward as it turns, and is often placed in front of a shaft seal to protect it. It is not made to hold pressure.',
+ how:'It works like a shield. It throws dirt and water outward as it turns, and is often placed in front of a shaft seal to protect it. It is not designed to hold pressure.',
  pick:[['For dust and splashes','A V-ring alone in front of a bearing.'],['For heavy dirt','A V-ring in front of a radial shaft seal.'],['For special fluids or heat','The same profile in another rubber.']],
  fail:['A lip that no longer touches the face','A ring that slips on the shaft','Dirt or water behind the ring'],
  size:'Measure the shaft, the space along the shaft up to the flat face, and the outside diameter that is free around it.',mats:['nbr','fkm','epdm','pu']},
@@ -55,17 +55,17 @@ const TYPES={
  fail:['Oil passing between channels in a swivel joint','A swivel that has become hard to turn','A groove worn into the metal part'],
  size:'Measure the outside diameter, the inside diameter and the width of the groove. Tell us which part turns, how fast, and the pressure.',mats:['ptfe-25-carbon','ptfe-40-bronze','ptfe-plus','pu']},
 'other-dynamic-seals':{s:'Special profiles for moving parts that a standard seal does not fit.',
- sit:'Some machines need a seal that does not belong to one family: a cover, a flange ring, a combined seal and guide, or a profile the machine maker designed for one job.',
- how:'We turn seals from a tube of material, so a special profile does not need its own mould. If your old seal does not look like anything on this website, that is not a problem. Send it to us, or send a photo.',
+ sit:'Some machines need a seal that does not belong to one family: a cover, a flange ring, a combined seal and guide, or a profile the machine manufacturer designed for one job.',
+ how:'We manufacture seals from a tube of material, so a special profile does not need its own mould. If your old seal does not look like anything on this website, that is not a problem. Send it to us, or send a photo.',
  pick:[['A profile from our range','Compare your seal with the drawings.'],['A copy of your seal','Send the old one, even if it is damaged.'],['A new design','Tell us the space, the movement, the pressure and the fluid.']],
- fail:['The original part is no longer sold','The maker can only offer a full kit','The standard part keeps failing in this one place'],
+ fail:['The original part is no longer sold','The manufacturer can only offer a full kit','The standard part keeps failing in this one place'],
  size:'Measure the space the seal sits in: outside, inside and width. A sketch by hand is fine.',mats:['pu','nbr','fkm','ptfe']}};
 
 /* one entry per row of MATS, same order: address, what it is, good for, take care with, often used for */
 const MTXT=[
 ['pu','The all-round material for hydraulic seals. It is tough, resists wear and tearing, and springs back well after it is squeezed.',['Mineral hydraulic oil and grease','Wear from a moving rod or piston','High tear strength, so small cuts do not grow quickly'],['Hot water and steam','Strong acids and alkalis','Brake fluid and solvents such as acetone'],'Rod seals, piston seals and wipers'],
-['hpu','A polyurethane made to resist water. Ordinary polyurethane can break down slowly in warm water. This grade is chosen where water is part of the job.',['Water-based hydraulic fluids','Mineral oil','Outdoor machines that are often wet'],['Steam and very hot water','Strong acids and alkalis','Temperatures below −20 °C'],'Rod seals, piston seals and wipers in water-based fluids'],
-['gpu','A polyurethane that is cast, which means it is poured as a liquid and then set. Casting is a common way to make large rings.',['Mineral oil and grease','Large diameters','Wear'],['Hot water and steam','Strong acids and alkalis','A lower tear strength than our standard PU (Thermoplastic PU Elastomer)'],'Large rod seals, piston seals and wipers'],
+['hpu','A polyurethane formulated to resist water. Ordinary polyurethane can break down slowly in warm water. This grade is chosen where water is part of the job.',['Water-based hydraulic fluids','Mineral oil','Outdoor machines that are often wet'],['Steam and very hot water','Strong acids and alkalis','Temperatures below −20 °C'],'Rod seals, piston seals and wipers in water-based fluids'],
+['gpu','A polyurethane that is cast, which means it is poured as a liquid and then set. Casting is a common way to manufacture large rings.',['Mineral oil and grease','Large diameters','Wear'],['Hot water and steam','Strong acids and alkalis','A lower tear strength than our standard PU (Thermoplastic PU Elastomer)'],'Large rod seals, piston seals and wipers'],
 ['tpu','A polyether polyurethane. Of our polyurethanes, it stays flexible at the lowest temperature.',['Cold places, down to −50 °C','Mineral oil and grease','Good spring-back, so the lip follows the rod'],['Steam and very hot water','Strong acids and alkalis','Solvents'],'Seals and wipers for cold stores and cold climates'],
 ['spu','The catalogue calls this Solid Polyurethane. It is as hard as our standard PU (Thermoplastic PU Elastomer), and has a good wear value.',['Mineral oil and grease','Moving seals that wear quickly'],['Hot water and steam','Strong acids and alkalis','Temperatures below −20 °C'],'Rod seals and piston seals. Ask us if it suits your job.'],
 ['xpu','A harder polyurethane. A harder seal is more difficult to push into a gap, so it can suit higher pressure.',['Higher pressure than a standard PU (Thermoplastic PU Elastomer) seal','High tear strength','Wear'],['A stiffer seal needs a better surface and more care in fitting','Hot water and steam','Strong acids and alkalis'],'Piston seals and rod seals under heavy load'],
@@ -97,13 +97,13 @@ const IND=[
 ['chemicals','Chemicals','Pumps, mixers, valves, reactors and filling machines.','The fluid decides everything. A material that is perfect in oil can swell or crumble in a solvent. The strength of the chemical and its temperature matter as much as its name, and so does the liquid used for cleaning.',['static-seals','shaft-seals','rotary-slide-seals','other-dynamic-seals'],['ptfe','fkm','teep-alfas'],'Name, strength and temperature of the chemical, and how the machine is cleaned.'],
 ['food-beverage-paper','Food, beverage and paper','Filling machines, mixers, homogenisers, presses and rollers.','Hot water, cleaning chemicals and long shifts. Seals are washed often and warm, which is hard on ordinary polyurethane. Where a seal touches food, the material may need a certificate. Tell us at the start, so we can check before we quote.',['shaft-seals','rod-seals','static-seals','v-rings'],['epdm','hpu','ptfe'],'Whether the seal touches food, what you clean with, and how hot.'],
 ['electronics','Electronics','Presses, handling machines, vacuum parts and housings.','Small, clean and exact. Housings must keep dust and water out, and handling machines must move smoothly without leaving oil. Low friction and a good fit are worth more here than strength.',['static-seals','rod-seals','guide-bands','other-dynamic-seals'],['nbr','ptfe','peek'],'Drawing or size, air or vacuum, and any limits on grease or particles.'],
-['machinery-water','Machinery, plant and water treatment','Pumps, valves, gates, filters, mixers and special machines.','Water carries sand and chemicals, and many plants run day and night. Large slow shafts are common, and spare parts for older machines can be hard to find. A seal turned to size avoids waiting for a kit from abroad.',['shaft-seals','rod-seals','v-rings','static-seals'],['hpu','epdm','ptfe-25-carbon'],'Size, what is in the water, speed of the shaft, and a photo of the name plate.'],
+['machinery-water','Machinery, plant and water treatment','Pumps, valves, gates, filters, mixers and special machines.','Water carries sand and chemicals, and many plants run day and night. Large slow shafts are common, and spare parts for older machines can be hard to find. A seal manufactured to size avoids waiting for a kit from abroad.',['shaft-seals','rod-seals','v-rings','static-seals'],['hpu','epdm','ptfe-25-carbon'],'Size, what is in the water, speed of the shaft, and a photo of the name plate.'],
 ['environment-waste','Environment and waste management','Balers, compactors, refuse trucks, shredders and separators.','Dirt, wet waste and constant pressing. Cylinders work close to their limit many times an hour. Side load wears the guide bands, and then the seals go. A good wiper and new guide bands often do more than a stronger seal.',['wipers','guide-bands','piston-seals','rod-seals'],['pu','xpu','pom'],'Machine, cylinder, number of strokes an hour, and the pressure.'],
 ['die-casting','Die casting','Clamping units, injection units, ejectors and core cylinders.','Hot metal next to oil under pressure. Many machines use a water-glycol fluid, because it does not burn easily. Ordinary polyurethane can suffer in it, so name the fluid when you order.',['piston-seals','rod-seals','wipers','static-seals'],['hpu','fkm','ptfe-40-bronze'],'Fluid name, temperature, which unit, and sizes.'],
 ['injection-moulding','Injection moulding','Clamping cylinders, injection cylinders, ejectors and core pullers.','Long runs with the same short movement, at a steady high pressure. A seal that leaks inside the cylinder makes the clamp slow or the shot uneven, long before you see oil on the floor.',['piston-seals','rod-seals','guide-bands','wipers'],['ptfe-40-bronze','pu','hnbr'],'Machine and model, which cylinder, pressure and oil temperature.'],
 ['forging','Forging','Hammers, presses, manipulators and descaling pumps.','Shock and heat. The pressure jumps at every blow, and the seal is pushed into any gap it can find. Harder materials, support rings and tight guide bands work together here.',['piston-seals','backup-rings','rod-seals','guide-bands'],['xhpu','peek','ptfe-40-bronze'],'Press or hammer size, pressure at the blow, and sizes.'],
 ['railways','Railways','Brake parts, dampers, doors, tilting gear and track machines.','Weather, vibration and long service life. Parts often follow a written specification, and the material may need approval. Send us the specification with the request, so we can tell you what we can meet.',['rod-seals','static-seals','shaft-seals','wipers'],['nbr','tpu','hnbr'],'Part number, drawing, specification and quantity.'],
-['defence','Defence','Hydraulic cylinders, vehicles, bridges and ground equipment.','Small quantities, old designs and exact papers. Parts may be decades old, with no maker left to ask. Seals can be turned one at a time from a drawing or a sample. Send only what you are allowed to share.',['rod-seals','piston-seals','rotary-slide-seals','static-seals'],['pu','fkm','nbr'],'Drawing or sample, quantity, and any inspection papers you need.']];
+['defence','Defence','Hydraulic cylinders, vehicles, bridges and ground equipment.','Small quantities, old designs and exact papers. Parts may be decades old, with no manufacturer left to ask. Seals can be manufactured one at a time from a drawing or a sample. Send only what you are allowed to share.',['rod-seals','piston-seals','rotary-slide-seals','static-seals'],['pu','fkm','nbr'],'Drawing or sample, quantity, and any inspection papers you need.']];
 
 const FAILS=[
 ['The lip is hard, shiny or cracked','Heat','The oil is too hot, or the rod or shaft moves too fast for the material.','Check the oil temperature. Then choose a material with a higher limit.'],
@@ -113,7 +113,7 @@ const FAILS=[
 ['Straight cuts along the lip','Scratches or dirt','The rod or bore is scratched, or the wiper lets dirt in.','Polish or repair the surface, and change the wiper.'],
 ['One clean cut in one place','Damage while fitting','The seal was pulled over a thread or a sharp edge.','Cover threads, round the edges and oil the seal before fitting.'],
 ['The seal is swollen and soft','The wrong material for the fluid','The fluid has gone into the material.','Tell us the exact name of the fluid. Do not fit the same material again.'],
-['The seal is sticky or crumbles','Water or chemicals broke the material down','Ordinary polyurethane can do this in warm water.','Use a grade made for water, or another family.'],
+['The seal is sticky or crumbles','Water or chemicals broke the material down','Ordinary polyurethane can do this in warm water.','Use a grade formulated for water, or another family.'],
 ['An O-ring has gone flat','It has lost its spring','Heat, age or too much squeeze.','Check the depth of the groove, and choose a material with a lower compression set.'],
 ['An O-ring has a spiral mark','It rolled and twisted','It was used on a moving part, dry or out of line.','Use a D-ring, an X-ring or a proper rod seal.']];
 
@@ -123,7 +123,7 @@ const EX=[
  'The rod seal was changed twice in a short time. Each time, oil is back on the rod within weeks.',
  ['Is the rod scratched along its length?','Is the wiper torn or hard?','Is the old seal worn on one side only?'],
  'A rod seal that fails again soon is often not the cause. If the wiper lets mud in, the mud scratches the rod and cuts the new seal. If the guide bands are worn, the rod leans on one side of the seal.',
- 'Make the wiper, the rod seal and the guide bands as one set, all to the measured sizes. Repair the scratches on the rod first.',['wipers','rod-seals','guide-bands'],['pu','ptfe-40-bronze'],'Changing only the part that leaks is cheaper today and dearer by the third repair.'],
+ 'Manufacture the wiper, the rod seal and the guide bands as one set, all to the measured sizes. Repair the scratches on the rod first.',['wipers','rod-seals','guide-bands'],['pu','ptfe-40-bronze'],'Changing only the part that leaks is cheaper today and dearer by the third repair.'],
 ['press-loses-force','A press that slowly loses force','Hydraulic press, double-acting cylinder','hydraulics-pneumatics',
  'There is no oil on the floor, but the press sinks while it should hold. The pump works all the time.',
  ['Does it sink with the valve closed?','Is the bore scratched?','How high is the pressure, and how often does it peak?'],
@@ -133,24 +133,24 @@ const EX=[
  'The seals become sticky and weak long before they are worn. The machine uses a water-glycol fluid.',
  ['What is the exact name of the fluid?','How hot is it at the cylinder?','Which material was used before?'],
  'The fluid holds a lot of water. Warm water can break down ordinary polyurethane. The seal does not wear out, it dissolves slowly.',
- 'Change the material and keep the profile. A polyurethane made for water is the first one to look at. If it is too hot for that, look at PTFE (25% Carbon) with a rubber ring that suits the fluid.',['rod-seals','piston-seals'],['hpu','ptfe-25-carbon'],'The same size in another material can be a completely different seal.'],
+ 'Change the material and keep the profile. A polyurethane formulated for water is the first one to look at. If it is too hot for that, look at PTFE (25% Carbon) with a rubber ring that suits the fluid.',['rod-seals','piston-seals'],['hpu','ptfe-25-carbon'],'The same size in another material can be a completely different seal.'],
 ['gearbox-shaft','An old gearbox with no spare seal','Shaft seal on an imported gearbox','machinery-water',
- 'The shaft seal leaks. The maker no longer sells it, and the housing does not match a standard size.',
+ 'The shaft seal leaks. The manufacturer no longer sells it, and the housing does not match a standard size.',
  ['What are the shaft, housing and depth?','How fast does the shaft turn?','Has the lip worn a groove into the shaft?'],
- 'Turning a seal to the measured size avoids changing the housing. If the shaft has a groove, a new lip in the same place will leak again.',
- 'Turn a seal to size, with the lip placed a little beside the old groove. Add a V-ring outside if there is dust.',['shaft-seals','v-rings'],['nbr','hnbr'],'Measure the metal parts. The old seal has shrunk or swollen and will mislead you.'],
+ 'Manufacturing a seal to the measured size avoids changing the housing. If the shaft has a groove, a new lip in the same place will leak again.',
+ 'Manufacture a seal to size, with the lip placed a little beside the old groove. Add a V-ring outside if there is dust.',['shaft-seals','v-rings'],['nbr','hnbr'],'Measure the metal parts. The old seal has shrunk or swollen and will mislead you.'],
 ['steam-valve','A valve seal that swells','Valve on a steam and hot water line','power-generation',
  'A new O-ring was fitted, and it is already swollen and soft.',
  ['Which rubber was it?','What grease was used to fit it?','How hot is the line?'],
- 'EPDM is made for steam, but mineral grease makes it swell. A good O-ring can be spoiled by what is on the fitter’s hands.',
+ 'EPDM is suitable for steam, but mineral grease makes it swell. A good O-ring can be spoiled by what is on the fitter’s hands.',
  'Use EPDM with a grease that has no mineral oil in it. If oil and steam are both present, look at TEEP-ALFAS (Tetrafluoroethylene propylene).',['static-seals'],['epdm','teep-alfas'],'When you choose a material, count every fluid it meets, also the grease.']];
 
 const FAQ=[
 ['What if I do not know the code?','Most people do not. Send a photo of the old seal beside a ruler, and tell us where it sits. We will look for the profile.'],
-['Can you make just one seal?','Yes. We turn one seal or a full series, and no mould is needed.'],
+['Can you manufacture just one seal?','Yes. We manufacture one seal or a full series, and no mould is needed.'],
 ['How large can you go?','Up to 1,000 mm in diameter. For anything larger, please call us.'],
-['Do I have to keep stock?','No. Every order is recorded in our ERP system, so the same seal can be made again when you need it.'],
-['How fast will I get it?','The turning itself takes minutes. Delivery depends on the material, the size and the quantity. Tell us when your machine has to run, and we will give you a date.'],
+['Do I have to keep stock?','No. Every order is recorded in our ERP system, so the same seal can be manufactured again when you need it.'],
+['How fast will I get it?','The manufacturing itself takes minutes. Delivery depends on the material, the size and the quantity. Tell us when your machine has to run, and we will give you a date.'],
 ['Can you copy an old or damaged seal?','Yes, send it to us. We also need the sizes of the metal parts, because an old seal has changed its shape.'],
 ['Which material should I choose?','Tell us the fluid, the temperature and the pressure, and we will suggest one. If you want to compare yourself, start with our <a href="@choose-material">material guide</a>.'],
 ['Should I change one seal or the whole set?','If the cylinder is open, change the set: seal, wiper and guide bands. They wear together.']];
