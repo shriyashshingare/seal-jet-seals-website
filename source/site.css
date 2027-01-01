@@ -101,3 +101,5 @@ html{scroll-padding-top:100px}
 .scn{border-top:1px solid var(--line)}.scn p{margin:0;border-bottom:1px solid var(--line);padding:14px 0;color:var(--mut)}.scn b{display:block;color:var(--ink);font-size:18px;font-weight:600}
 @media(max-width:900px){.fm{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(min-width:901px) and (max-width:1180px){nav{gap:20px}nav a{font-size:16px}.logo img{height:60px}}
+
+.ch.one{--g:0px;max-width:900px}.ch.one .rw>b{display:none}.ch.one .rw{padding-top:30px;height:auto}.ch.one .off .sw{opacity:.9}@media(max-width:700px){.ch.one .rw{margin:0}}
