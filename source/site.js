@@ -211,6 +211,9 @@ const shell=(r,b)=>`<header><div class="w"><a class="logo" href="${L('home')}"><
 if(typeof document!=='undefined'){const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('sjs-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('sjs-'+k,JSON.stringify(v))}catch{}}};
 let list=store.get('list',[]),carry=store.get('carry',{}),ro=null;const save=()=>store.set('list',list);
+/* Refreshing the contact page empties the quote form. Going to another page and back, or the phone closing the tab by itself, keeps it. */
+const fresh=()=>{let own=false;try{own=sessionStorage.getItem('sjs-own')==='1';sessionStorage.removeItem('sjs-own')}catch{}
+ if(!own&&!document.wasDiscarded&&document.body.dataset.route==='contact'&&performance.getEntriesByType('navigation')[0]?.type==='reload'){list=[];carry={};save();store.set('carry',carry);store.set('form',{})}};
 const go=r=>{location.href=L(r)},norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,''),fail=(e,m)=>{e.hidden=!m;e.textContent=m||''};
 /* the drawing with its size fields */
 function sizing(el){const p=BY[el.dataset.sz.toLowerCase()],vec='vec'in el.dataset,svg=$('svg',el),fl=$('.fl',el),body=$('.szb',el),fs=fields(p),at=Object.fromEntries(fs.filter(x=>x.at).map(x=>[x.at,x])),ex=fs.filter(x=>!x.at),val=()=>Object.fromEntries(fs.map(x=>[x.k,$('#sz-'+x.k,el).value.trim()]));
@@ -267,4 +270,4 @@ function bind(r){$('[data-film] a')?.addEventListener('click',e=>{e.preventDefau
  $$('[data-find]').forEach(find);
  $$('[data-ind]').forEach(a=>a.addEventListener('click',()=>{const d=store.get('form',{});if(!d.qo){d.qo=a.dataset.ind+': ';store.set('form',d)}}));
  if($('#sf'))sealForm(BY[r]);if($('#tr'))temp();if($('#qf'))quote();tray(r)}
-addEventListener('pageshow',e=>{if(e.persisted)location.reload()});bind(document.body.dataset.route)}
+addEventListener('pageshow',e=>{if(e.persisted){try{sessionStorage.setItem('sjs-own','1')}catch{}location.reload()}});fresh();bind(document.body.dataset.route)}
