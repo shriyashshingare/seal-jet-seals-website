@@ -1,19 +1,19 @@
 /* Seal Jet Seals website. Three levels: short pages, written guides (guides.js), and full detail (data.js, art.js).
    Every page is its own .html file, written by build.js. */
 const CO={m1:'+91 98225 96240',m2:'+91 99228 89899',tel:'020 2995 2815',mail:'vswasu@sealjetseals.com',wa:'919822596240',addr:'C-10, Ground Floor, Mangalmurti Industrial Complex, Plot No. T-80, MIDC, Bhosari, Pune 411026'};
-const FAMS=[ // page, name, one of them, drawing on the card, outer size, inner size, width, what it does
- ['piston-seals','Piston seals','piston seal','K06-P','Cylinder bore Ø','Groove Ø','Groove width','Seal the piston inside a cylinder.'],
- ['rod-seals','Rod seals','rod seal','S06-P','Housing Ø','Rod Ø','Groove width','Seal around the moving rod.'],
- ['wipers','Wipers','wiper','A01-A','Housing Ø','Rod Ø','Groove width','Keep dirt off the rod.'],
- ['shaft-seals','Radial shaft seals','shaft seal','R61-R','Housing Ø','Shaft Ø','Width','Seal around a turning shaft.'],
- ['static-seals','O-rings and static seals','static seal','R13','Outer Ø','Inner Ø','Width','Seal parts that do not move.'],
- ['guide-bands','Guide bands','guide band','F02','Outer Ø','Inner Ø','Width','Keep the piston and rod centred.'],
- ['backup-rings','Backup rings','backup ring','ST08','Outer Ø','Inner Ø','Width','Support a seal under pressure.'],
- ['v-rings','V-rings','V-ring','R07-R','Outer Ø','Shaft Ø','Width','Turn with the shaft and keep dirt out.'],
- ['rotary-slide-seals','Rotary slide seals','rotary slide seal','R09-F','Outer Ø','Inner Ø','Width','Seal parts that turn or swivel.'],
- ['other-dynamic-seals','Other dynamic seals','dynamic seal','R05-A','Outer Ø','Inner Ø','Width','Special profiles for moving parts.']];
+const FAMS=[ // page, name, one of them, drawing on the card, what it does
+ ['piston-seals','Piston seals','piston seal','K06-P','Seal the piston inside a cylinder.'],
+ ['rod-seals','Rod seals','rod seal','S06-P','Seal around the moving rod.'],
+ ['wipers','Wipers','wiper','A01-A','Keep dirt off the rod.'],
+ ['shaft-seals','Radial shaft seals','shaft seal','R61-R','Seal around a turning shaft.'],
+ ['static-seals','O-rings and static seals','static seal','R13','Seal parts that do not move.'],
+ ['guide-bands','Guide bands','guide band','F02','Keep the piston and rod centred.'],
+ ['backup-rings','Backup rings','backup ring','ST08','Support a seal under pressure.'],
+ ['v-rings','V-rings','V-ring','R07-R','Turn with the shaft and keep dirt out.'],
+ ['rotary-slide-seals','Rotary slide seals','rotary slide seal','R09-F','Seal parts that turn or swivel.'],
+ ['other-dynamic-seals','Other dynamic seals','dynamic seal','R05-A','Special profiles for moving parts.']];
 const DR={'piston-seals':1,'rod-seals':2,wipers:3,'guide-bands':4,'backup-rings':5,'static-seals':6,'shaft-seals':7,'v-rings':8,'rotary-slide-seals':9,'other-dynamic-seals':10};
-const PR=PROFILES.map((p,j)=>({c:p[0],f:p[1],k:p[2],g:p[3],pg:p[4],m:p[5],b:p[6],i:p[7],n:p[8],r:p[9],j}));
+const PR=PROFILES.map((p,j)=>({c:p[0],f:p[1],k:p[2],g:p[3],pg:p[4],m:p[5],i:p[7],n:p[8],r:p[9],j}));
 const BY=Object.fromEntries(PR.map(p=>[p.c.toLowerCase(),p])),FM=Object.fromEntries(FAMS.map(f=>[f[0],f])),cnt=k=>PR.filter(p=>p.k===k).length;
 const HEX={PU:'#4dae57',HPU:'#db2a33',GPU:'#c4323a',TPU:'#17588f',SPU:'#9aa3a9',XPU:'#1f6b3a',XHPU:'#8e1f2b',XSPU:'#4a5157',FKM:'#7a4a30',IIR:'#9a4a36',PEEK:'#efe3c2'},HC={White:'#f7f9fa',Grey:'#9aa3a9',Brown:'#8a5a34'};
 /* nm is the name as the brochure prints it: short name, then the name in brackets. The brochure gives HNBR, NBR and EPDM no second name.
@@ -46,7 +46,7 @@ const MID=Object.fromEntries(MTXT.map((m,i)=>[m[0],MT[i]])),IM=Object.fromEntrie
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const crumb=(...a)=>`<p class="crumb">${a.map(x=>Array.isArray(x)?`<a href="${L(x[0])}">${x[1]}</a>`:x).join(' / ')}</p>`;
 const deeper=(a,h='Want more detail?')=>`<section class="g deep"><div class="w"><h2>${h}</h2><div class="dp">${a.map(x=>`<a href="${L(x[0])}"><b>${x[1]}</b><span>${x[2]}</span></a>`).join('')}</div></div></section>`;
-const fam=f=>`<a class="fam" href="${L(f[0])}">${tile(BY[f[3].toLowerCase()])}<b>${f[1]}</b><span>${f[7]}</span></a>`;
+const fam=f=>`<a class="fam" href="${L(f[0])}">${tile(BY[f[3].toLowerCase()])}<b>${f[1]}</b><span>${f[4]}</span></a>`;
 const mchip=ids=>`<div class="chips">${ids.map(i=>`<a href="${L('material-'+i)}">${sw(MID[i])}<span><b>${MID[i].nm}</b>${rng(MID[i])}</span></a>`).join('')}</div>`;
 const tchip=ks=>`<div class="tch">${ks.map(k=>`<a href="${L(k)}">${tile(BY[FM[k][3].toLowerCase()])}<b>${FM[k][1]}</b></a>`).join('')}</div>`;
 const card=p=>`<a href="${L(p.c.toLowerCase())}" data-c="${p.c}">${tile(p)}<b>${p.c}</b></a>`;
@@ -114,8 +114,7 @@ guides(){return{t:'Guides',d:'How to measure a seal, choose a material and find 
 <section><div class="w">${crumb(['guides','Guides'],'How to measure')}<h1>How to measure</h1><p class="lead">Most seals need three sizes: the inside (ID), the outside (OD) and the height (H1). Some have a second height (H2). Take them from the metal parts, not from the old seal.</p>
 <div class="two top"><div class="read"><h2>Why not the old seal?</h2><p>A used seal has worn, shrunk or swollen. It may also have been the wrong size from the start. The groove in the machine does not lie.</p><h2>Step by step</h2><ol class="num"><li><b>Clean the groove.</b> Old oil and dirt change the reading.</li><li><b>Measure the moving part.</b> This is the rod, the shaft or the cylinder bore.</li><li><b>Measure the bottom of the groove.</b> Use a caliper that reaches the bottom, and measure in two directions.</li><li><b>Measure the width of the groove.</b> From wall to wall, along the rod.</li><li><b>Write down the unit.</b> We work in millimetres. If your machine is in inches, say so.</li></ol></div>
 <figure class="gv"><svg viewBox="130 60 560 440" role="img" aria-label="Section through a groove with a rod seal"><rect x="130" y="60" width="560" height="440" fill="#0e1a22"/>${ART.groove}</svg><figcaption>A rod seal in its groove. The groove is dark, the seal is green, and the rod is below it.</figcaption></figure></div></div></section>
-<section class="g"><div class="w"><h2>Which sizes for which seal?</h2><div class="tb"><table><thead><tr><th>Seal type</th><th>ID</th><th>OD</th><th>H1</th><th>H2</th></tr></thead><tbody>${FAMS.map(f=>{const ps=PR.filter(p=>p.k===f[0]),n=ps.filter(p=>SIZES[p.c].f.includes('H2')).length;return`<tr><th><a href="${L(f[0])}">${f[1]}</a></th><td data-l="ID">${f[5]}</td><td data-l="OD">${f[0]==='v-rings'?'Section, the thickness':f[4]}</td><td data-l="H1">${f[0]==='v-rings'?'Fitted height':f[6]}</td><td data-l="H2">${n?`${f[0]==='v-rings'?'Free height':'Full height'}, on ${n===ps.length?'all':n+' of '+ps.length} profiles`:'Not needed'}</td></tr>`}).join('')}</tbody></table></div>
-<div class="read"><h2>What are H1 and H2?</h2><p>Height is the size along the rod or shaft. It is also called the width. Most seals have one height, H1.</p><p>Some seals are higher in one place than in another, for example a wiper with a lip. For these, H1 is the smaller height and H2 is the full height. The page of each seal shows only the boxes that it needs.</p><h2>Only have the old seal?</h2><p>Lay it flat beside a ruler and take one photo from above and one from the side. If it is broken, keep the pieces. Tell us the machine and where the seal sat. We will tell you which size we still need.</p></div></div></section>
+<section class="g"><div class="w"><div class="read"><h2>What are H1 and H2?</h2><p>Height is the size along the rod or shaft. It is also called the width. Most seals have one height, H1.</p><p>Some seals are higher in one place than in another, for example a wiper with a lip. For these, H1 is the smaller height and H2 is the full height. The page of each profile tells you which sizes to send.</p><h2>Only have the old seal?</h2><p>Lay it flat beside a ruler and take one photo from above and one from the side. If it is broken, keep the pieces. Tell us the machine and where the seal sat. We will tell you which size we still need.</p></div></div></section>
 ${deeper([['all-seals','Find the profile','All 435 drawings on one page.'],['choose-material','Choose a material','By fluid and by temperature.'],['contact','Send your sizes','We will reply with a price.']],'Next step')}`}},
 
 'choose-material'(){const F=[['Mineral oil and grease',['pu','nbr','hnbr','fkm'],'EPDM and IIR (Butyl Rubber)'],['Water-glycol fluid',['hpu','nbr','ptfe-25-carbon'],'Ordinary polyurethane, when it is warm'],['Hot water and steam',['epdm','teep-alfas','ptfe-25-carbon'],'Polyurethanes, NBR and FKM (Viton®)'],['Compressed air',['pu','nbr','ptfe-25-carbon'],'Nothing special, but look at friction'],['Petrol and diesel',['fkm','hnbr','ptfe'],'EPDM and IIR (Butyl Rubber)'],['Glycol brake fluid',['epdm','ptfe'],'NBR, FKM (Viton®) and polyurethanes'],['Acetone and similar solvents',['ptfe','epdm'],'NBR, FKM (Viton®) and polyurethanes'],['Strong acids and alkalis',['ptfe'],'Polyurethanes, POM (Acetal) and PA (Polyamide). Ask us about rubber materials (elastomers)']];
@@ -178,28 +177,18 @@ for(const x of EX)PAGES['example-'+x[0]]=()=>({t:`Example: ${x[1]}`,d:`A general
 <section class="g"><div class="w"><h2>Seals in this example</h2>${tchip(x[8])}<h2 class="mt">Materials in this example</h2>${mchip(x[9])}</div></section>
 ${deeper([[x[3],IM[x[3]][1],'More about seals in this industry.'],['why-seals-fail','Why seals fail','Ten signs, and what each one means.'],['case-studies','More examples','All five on one page.']],'Read on')}${cta('Have a problem like this?','Send us a photo of the old seal and tell us about the machine.')}`});
 
-/* Which size boxes a seal has comes from size-check.js. NOTE explains the boxes that need it. */
-const kind=p=>SIZES[p.c].k||'one';
-const NOTE={lip:'H1 is the part that sits in the groove. H2 is the full height, with the lip.',two:'H1 is the main part. H2 is the full height, with the part that sticks out.',
- stepi:'This profile has a step. ID2 is the inside diameter at the step. H1 is the smaller height and H2 is the full height.',stepo:'This profile has a step. OD2 is the outside diameter at the step. H1 is the smaller height and H2 is the full height.',
- disc:'ID is the bolt hole. H1 is the thickness of the disc in the middle. H2 is the full height over the lips.',vring:'ID is the shaft. Section is the thickness of the body. H1 is the height when fitted, and H2 is the height before fitting.',
- cord:'This ring needs only its inside diameter and its thickness.',pack:'H1 is the height of the whole set. Rings is the number of V rings in it.',cap:'This is a closed cap, so it has no inside diameter.',cap2:'This is a closed cap with a step, so it has no inside diameter. OD2 is the diameter at the step. H1 is the smaller height and H2 is the full height.',
- sleeve:'ID is the shaft. OD is measured over the flange. H1 is the length.',sec:'Section is the thickness: half of the outside minus the inside diameter.',odh:'For this ring the outside diameter and the height are enough.',idh:'For this ring the inside diameter and the height are enough.'};
-/* k = name in size-check.js, tag = short name shown, at = the dimension line on the drawing it belongs to (none: a box below the drawing) */
-function fields(p){const f=FM[p.k],e=SIZES[p.c],k=kind(p),top=['H2','H1','Cord'].find(x=>e.f.includes(x));
- const N={ID:k==='disc'?'Bolt hole Ø':f[5],OD:k==='sleeve'?'Flange Ø':f[4],ID2:'At the step Ø',OD2:'At the step Ø',H1:{two:'Main part',stepi:'Smaller height',stepo:'Smaller height',cap2:'Smaller height',disc:'Disc',vring:'Fitted height',pack:'Whole set',cap:'Height',sleeve:'Length'}[k]||f[6],H2:k==='lip'?'With the lip':k==='vring'?'Free height':'Full height',Section:'Section',Cord:'Thickness',Rings:'V rings in the set'};
- return e.f.map(x=>({k:x,tag:/\d|D/.test(x)?x:'',name:N[x],at:x==='OD'?'D':x==='ID'?'d':x===top?'w':''}))}
-/* sizes saved by the first version of the site were called D, d and w */
-function sizesOf(x){const p=BY[(x.c||'').toLowerCase()],o={};if(!p)return o;const f=SIZES[p.c].f;for(const k of f)if(x[k])o[k]=x[k];
- if(x.D&&!o.OD&&f.includes('OD'))o.OD=x.D;if(x.d&&!o.ID&&f.includes('ID'))o.ID=x.d;if(x.w){const k=f.includes('H1')?'H1':'Cord';if(!o[k])o[k]=x.w}return o}
+/* One box for all sizes. Its grey text names the sizes this profile needs (sizes.js). */
+const SZN={Section:'section',Cord:'thickness',Rings:'number of rings'},ask=c=>{const a=ASK[c].split(' ').map(x=>SZN[x]||x);const r=a.at(-1)==='number of rings'&&a.pop();return`For ${c}, please enter ${a.slice(0,-1).join(', ')} and ${a.at(-1)} in mm${r?', and the number of rings':''}`};
+/* sizes saved before there was one box were kept one by one */
+const sizeText=x=>x.sz??['ID','OD','ID2','OD2','H1','H2','Section','Cord','Rings'].filter(k=>x[k]).map(k=>`${k} ${x[k]}`).join(', ');
 
 /* level 3: one page for each of the 435 seals */
 function seal(p){const f=FM[p.k],T=TYPES[p.k],stem=p.c.replace(/-.*/,''),all=PR.filter(q=>q!==p&&q.k===p.k),rel=[...all.filter(q=>q.c.replace(/-.*/,'')===stem),...all.filter(q=>q.c.replace(/-.*/,'')!==stem).sort((a,b)=>Math.abs(a.j-p.j)-Math.abs(b.j-p.j))].slice(0,6);
 return{t:`${p.c} ${f[2]}`,d:`${p.c}, a ${f[2]} manufactured to your size by Seal Jet Seals, Pune.`,h:`
-<section class="sp"><div class="w">${crumb(['products','Profiles'],[p.k,f[1]],p.c)}<h1>${p.c}</h1><p class="lead">${f[2][0].toUpperCase()+f[2].slice(1)}, manufactured to your size. Type the sizes you know on the drawing.</p>
-<div class="pr"><div><div class="sz" data-sz="${p.c}"><div class="szb"><svg role="img" aria-label="${p.c} drawn with its sizes"></svg><div class="fl n${fields(p).length}">${fields(p).map(x=>`<label data-f="${x.k}"${x.at?'':' class="x"'}><div class="bx"><input id="sz-${x.k}" inputmode="decimal" autocomplete="off" aria-label="${x.tag} ${x.name}${x.k==='Rings'?'':' in millimetres'}">${x.k==='Rings'?'':'mm'}</div><span>${x.tag?`<u>${x.tag}</u>`:''}${x.name}</span></label>`).join('')}</div></div>${NOTE[kind(p)]?`<p class="kn">${NOTE[kind(p)]}</p>`:''}<div class="sum" aria-live="polite"></div></div>
+<section class="sp"><div class="w">${crumb(['products','Profiles'],[p.k,f[1]],p.c)}<h1>${p.c}</h1><p class="lead">${f[2][0].toUpperCase()+f[2].slice(1)}, manufactured to your size.</p>
+<div class="pr"><div><figure class="dg"><svg viewBox="${p.j%20%5*504} ${Math.floor(p.j%20/5)*432} 504 432" role="img" aria-label="Drawing of ${p.c}"><image href="img/big-${Math.floor(p.j/20)+1}.webp" width="2520" height="1728"/></svg></figure>
 <p class="made"><span><b>Manufacturing method</b>${how(p)}</span></p></div>
-<form id="sf" novalidate><label for="sm">Material<select id="sm"></select></label><label for="sq">Quantity<input id="sq" inputmode="numeric" autocomplete="off"></label><p class="err" id="se" role="alert" hidden></p><button class="btn">Get a quote for ${p.c}</button><button class="btn ln" type="button" id="more">Add it and pick another seal</button><p class="hint">Leave anything empty. We will ask.</p></form></div></div></section>
+<form id="sf" novalidate><label for="sz">Sizes<textarea id="sz" rows="3" autocomplete="off" data-ask="${ASK[p.c]}" placeholder="${ask(p.c)}"></textarea></label><p class="szn" id="szn" aria-live="polite"></p><label for="sm">Material<select id="sm"></select></label><label for="sq">Quantity<input id="sq" inputmode="numeric" autocomplete="off"></label><p class="err" id="se" role="alert" hidden></p><button class="btn">Get a quote for ${p.c}</button><button class="btn ln" type="button" id="more">Add it and pick another seal</button><p class="hint">Leave anything empty. We will ask.</p></form></div></div></section>
 <section class="g"><div class="w two txt0"><div class="read"><h2>About ${f[1].toLowerCase().replace('v-rings','V-rings')}</h2><p>${T.sit}</p><p><a href="${L(p.k)}">Read the guide</a></p></div><div class="read"><h2>How to measure</h2><p>${T.size}</p><p><a href="${L('how-to-measure')}">Read how to measure</a></p></div></div></section>
 ${rel.length?`<section><div class="w"><h2>Similar profiles</h2><div class="grid">${rel.map(card).join('')}</div></div></section>`:''}`}}
 
@@ -216,36 +205,25 @@ let list=store.get('list',[]),carry=store.get('carry',{}),ro=null;const save=()=
 const fresh=()=>{let own=false;try{own=sessionStorage.getItem('sjs-own')==='1';sessionStorage.removeItem('sjs-own')}catch{}
  if(!own&&!document.wasDiscarded&&document.body.dataset.route==='contact'&&performance.getEntriesByType('navigation')[0]?.type==='reload'){list=[];carry={};save();store.set('carry',carry);store.set('form',{})}};
 const go=r=>{location.href=L(r)},norm=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,''),fail=(e,m)=>{e.hidden=!m;e.textContent=m||''};
-/* the drawing with its size fields */
-function sizing(el){const p=BY[el.dataset.sz.toLowerCase()],vec='vec'in el.dataset,svg=$('svg',el),fl=$('.fl',el),body=$('.szb',el),fs=fields(p),at=Object.fromEntries(fs.filter(x=>x.at).map(x=>[x.at,x])),ex=fs.filter(x=>!x.at),val=()=>Object.fromEntries(fs.map(x=>[x.k,$('#sz-'+x.k,el).value.trim()]));
- const Y='#ebcb57',R='#d0121f',ln=(x1,y1,x2,y2,c,w=1.1)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="${w}" fill="none"/>`,ar=(x,y,dx,dy,c)=>`<path d="M${x} ${y}l${-11*dx-3.2*dy} ${-11*dy-3.2*dx}l${6.4*dy} ${6.4*dx}z" fill="${c}"/>`;
- const draw=()=>{const w=body.clientWidth;if(!w)return;const nar=w<600||!vec&&!p.b;el.classList.toggle('nar',nar);el.classList.toggle('nob',!vec&&!p.b);let l,r,t,ib,ax,h,x0,x1,y0,inner;const topY=nar?30:44;
-  if(vec){const k=nar?(w-20)/720:Math.min(1.02,w/820),ox=(w-820*k)/2,oy=nar?22:30;l=ox+262*k;r=ox+560*k;t=oy+140*k;ib=oy+352*k;ax=oy+470*k;x0=ox+152*k;x1=ox+690*k;y0=null;h=ax+(nar?24:46);inner=`<g transform="translate(${ox} ${oy}) scale(${k})">${ART.groove}</g>`+`<path d="M${ox+40*k} ${ax}H${ox+780*k}" stroke="#f0626b" stroke-width="1.2" stroke-dasharray="26 6 5 6"/>`}
-  else{const s=Math.min((w-(nar?p.b?96:40:360))/126,3.9),W=126*s,H=108*s,ox=(w-W)/2,oy=nar?(p.b?56:16):86,b=p.b||[0,0,0,0,0];l=ox+b[0]*s;r=ox+(b[1]+1)*s;t=oy+b[2]*s;ib=oy+(b[3]+1)*s;ax=oy+b[4]*s;x0=ox-8;x1=ox+W+8;y0=oy-8;h=oy+H+(nar?20:34);if(!nar&&ex.length)h+=84;
-   const sh=Math.floor(p.j/20)+1,q=p.j%20;inner=`<rect x="${x0}" y="${y0}" width="${W+16}" height="${H+16}" fill="#fff"/><svg x="${ox}" y="${oy}" width="${W}" height="${H}" viewBox="${q%5*504} ${Math.floor(q/5)*432} 504 432"><image href="img/big-${sh}.webp" width="2520" height="1728"/></svg>`}
-  let s=inner;if(vec||p.b){const c2=y0===null?Y:R,xl=nar?18:88,xr=nar?w-18:w-88,edge=y0===null;
-   // extension lines: yellow on the dark ground, red on the white sheet
-   s+=ln(l,topY-8,l,edge?t-6:y0,Y)+ln(r,topY-8,r,edge?t-6:y0,Y)+(edge?'':ln(l,y0,l,t-3,R)+ln(r,y0,r,t-3,R))+ln(l,topY,r,topY,Y)+ar(l,topY,-1,0,Y)+ar(r,topY,1,0,Y);
-   if(at.D)s+=ln(xl-12,t,edge?l-6:x0,t,Y)+(edge?'':ln(x0,t,l-3,t,R))+ln(xl-12,ax,x0,ax,Y)+ln(xl,t,xl,ax,Y)+ar(xl,t,0,-1,Y)+ar(xl,ax,0,1,Y);
-   if(at.d)s+=ln(edge?x1+5:x1,ib,xr+12,ib,Y)+(edge?'':ln(r+3,ib,x1,ib,R))+ln(x1,ax,xr+12,ax,Y)+ln(xr,ib,xr,ax,Y)+(ax-ib>24?ar(xr,ib,0,-1,Y)+ar(xr,ax,0,1,Y):'');
-   if(nar){const bb=(x,y,f)=>{if(!f)return'';const a=f.tag||f.name,b=a.length*8+12;x=Math.max(b/2+2,Math.min(w-b/2-2,x));return`<rect x="${x-b/2}" y="${y-11}" width="${b}" height="22" fill="#0e1a22" stroke="${Y}"/><text x="${x}" y="${y+5}" text-anchor="middle" fill="#fff" font-family="Share Tech" font-size="15">${a}</text>`};s+=bb(xl,(t+ax)/2,at.D)+bb(xr,(ib+ax)/2,at.d)+bb((l+r)/2,topY,at.w)}
-   else{const P=(f,x,y)=>{if(!f)return;const c=$(`[data-f=${f.k}]`,el).style;c.left=x+'px';c.top=y+'px'};P(at.w,(l+r)/2,topY);P(at.D,xl,(t+ax)/2);P(at.d,xr,(ib+ax)/2);ex.forEach((f,i)=>P(f,w/2+(i-(ex.length-1)/2)*200,h-62))}}
-  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.setAttribute('height',h);svg.innerHTML=s};
- const q=$('.sum',el);let wait;
- const show=()=>{const v=val(),r=checkSize(p.c,v),o=fs.filter(x=>v[x.k]).map(x=>`${x.tag||x.name} ${v[x.k]}${x.k==='Rings'?'':' mm'}`);q.textContent=r.text||(o.length?`${p.c}: ${o.join(', ')}`:'Type your sizes on the drawing.');q.dataset.level=r.level};
- // wait until the person stops typing, so that "5" on the way to "50" is not called wrong
- const say=()=>{carry={c:p.c,...val()};store.set('carry',carry);clearTimeout(wait);wait=setTimeout(show,500)};
- if(carry.c===p.c){const o=sizesOf(carry);for(const x of fs)$('#sz-'+x.k,el).value=o[x.k]||''}
- fl.addEventListener('input',say);fl.addEventListener('change',show);draw();show();ro?.disconnect();ro=new ResizeObserver(draw);ro.observe(body)}
+/* checks the sizes box: what is wrong stops it, what is missing is only mentioned */
+function readSizes(need,t){const num=q=>Number(/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(q)?q.replace(/,/g,''):q.replace(',','.')),x={};
+ if(!t)return{};if(!/\d/.test(t))return{stop:'Please enter the sizes as numbers, in mm.'};
+ for(const m of t.matchAll(/\b(ID2|OD2|ID|OD|H1|H2)\s*[:=-]?\s*(\d[\d.,]*\d|\d)/gi))x[m[1].toUpperCase()]=num(m[2]);
+ if(x.ID&&x.OD&&x.ID>=x.OD)return{stop:'ID must be smaller than OD. Please check the sizes.'};
+ if(x.H1&&x.H2&&x.H1>=x.H2)return{stop:'H1 must be smaller than H2. Please check the sizes.'};
+ const miss=need.filter(k=>/\d|D/.test(k)&&!(k in x));
+ return Object.keys(x).length&&miss.length?{note:`Not given yet: ${miss.join(', ')}. You can still send it, and we will ask.`}:{}}
 function temp(){const a=$('#tr'),b=$('#tn'),set=v=>{v=Math.max(-200,Math.min(260,Math.round(v)));let n=0;$$('.rw').forEach(r=>{const m=MT[r.dataset.m],ok=v<=m.hi&&v>=(m.lo??0);r.classList.toggle('off',!ok);n+=ok});$('.hot i').style.left=(v+200)/4.6+'%';const one=$('.ch.one .rw'),m=one&&MT[one.dataset.m];$('#fit').textContent=!m?`${n} of 21 materials fit`:n?`Yes, ${m.nm} can take ${neg(v)} °C`:v>m.hi?`Too hot. The limit is ${m.hi} °C`:m.lo===null?'Ask us. The catalogue gives no lower limit':`Too cold. The limit is ${neg(m.lo)} °C`};
  a.oninput=()=>{b.value=a.value;set(+a.value)};b.oninput=()=>{if(b.value!==''&&isFinite(b.value)){a.value=b.value;set(+b.value)}};set(+a.value)}
 const tray=r=>{const t=$('.tray');t.hidden=!list.length||r==='contact';$('#tl').textContent=list.map(x=>x.c).join(', ')};
 function sealForm(p){const sm=$('#sm'),old=list.find(x=>x.c===p.c)||{};$('#sq').value=old.q||'';
- const fs=fields(p);if(carry.c!==p.c||!Object.keys(sizesOf(carry)).length){const o=sizesOf(old);for(const x of fs)$('#sz-'+x.k).value=o[x.k]||'';$('.fl').dispatchEvent(new Event('change'))}
+ const sz=$('#sz'),need=sz.dataset.ask.split(' '),val=()=>sz.value.trim().replace(/\s*\n+\s*/g,', ');let wait;sz.value=carry.c===p.c&&sizeText(carry)||sizeText(old);
+ const show=()=>{const r=readSizes(need,val());$('#szn').textContent=r.stop||r.note||'';$('#szn').dataset.level=r.stop?'stop':'note';if(!r.stop)fail($('#se'),'')};
+ sz.addEventListener('input',()=>{store.set('carry',carry={c:p.c,sz:val()});clearTimeout(wait);wait=setTimeout(show,700)});sz.addEventListener('change',show);show();
  const was=(MT.find(m=>m.was===old.mat)||{}).nm||old.mat;sm.replaceChildren(...['Please advise me',...MT.map(m=>m.nm)].map(x=>new Option(x,x)));if([...sm.options].some(o=>o.value===was))sm.value=was;
- const put=()=>{const it={c:p.c,...Object.fromEntries(fs.map(x=>[x.k,$('#sz-'+x.k).value.trim()])),q:$('#sq').value.trim(),mat:sm.value},m=checkSize(p.c,it);if(m.level==='stop'){fail($('#se'),m.text);return false}fail($('#se'),'');const i=list.findIndex(x=>x.c===p.c);i<0?list.push(it):list[i]=it;save();store.set('carry',carry={});return true};
+ const put=()=>{const it={c:p.c,sz:val(),q:$('#sq').value.trim(),mat:sm.value},m=readSizes(need,it.sz);if(m.stop){clearTimeout(wait);$('#szn').textContent='';fail($('#se'),m.stop);sz.focus();return false}fail($('#se'),'');const i=list.findIndex(x=>x.c===p.c);i<0?list.push(it):list[i]=it;save();store.set('carry',carry={});return true};
  $('#sf').onsubmit=e=>{e.preventDefault();if(put())go('contact')};$('#more').onclick=()=>{if(put())go(PAGES[p.k+'-profiles']?p.k+'-profiles':p.k)}}
-function lines(x){const p=BY[x.c.toLowerCase()],o=sizesOf(x),mm=v=>Number.isFinite(readSize(v))&&!/mm/i.test(v)?'mm':'';return[...fields(p).map(f=>[f.tag?`${f.tag} (${f.name})`:f.name,o[f.k],f.k==='Rings'?'':mm(o[f.k])]),['Material',x.mat&&x.mat!=='Please advise me'?(MT.find(m=>m.was===x.mat)||{}).nm||x.mat:'please advise',''],['Quantity',x.q,'']].filter(a=>a[1]).map(a=>`${a[0]}: ${a[1]} ${a[2]}`.trim())}
+function lines(x){const t=sizeText(x);return[['Sizes',t,t&&!/mm/i.test(t)?'(mm)':''],['Material',x.mat&&x.mat!=='Please advise me'?(MT.find(m=>m.was===x.mat)||{}).nm||x.mat:'please advise',''],['Quantity',x.q,'']].filter(a=>a[1]).map(a=>`${a[0]}: ${a[1]} ${a[2]}`.trim())}
 function quote(){const box=$('#items'),dr=store.get('form',{});for(const i of['qn','qc','qp','qo']){$('#'+i).value=dr[i]||'';$('#'+i).oninput=e=>{dr[i]=e.target.value;store.set('form',dr)}}const parts=partsUI(dr,()=>store.set('form',dr));
  const show=()=>{list=list.filter(x=>BY[(x.c||'').toLowerCase()]);$('#ql').textContent=list.length?'Anything else?':'What do you need?';box.innerHTML=list.length?`<h3>Your seals</h3>${list.map((x,i)=>{const p=BY[x.c.toLowerCase()];return`<div class="it">${tile(p)}<div><b>${p.c}</b> ${FM[p.k][2]}<p>${esc(lines(x).join(', '))}</p><a href="${L(p.c.toLowerCase())}">Change</a><button type="button" data-rm="${i}" aria-label="Remove ${p.c}">Remove</button></div></div>`}).join('')}<p><a href="${L('products')}">Add another seal</a></p>`:'';$$('[data-rm]',box).forEach(b=>b.onclick=()=>{list.splice(+b.dataset.rm,1);save();show()})};show();
  $('#qf').onsubmit=e=>{e.preventDefault();const v=i=>$('#'+i).value.trim(),by=e.submitter?.value||'wa',m=!v('qn')?'Please write your name.':!(/\S@\S+\.\S/.test(v('qp'))||v('qp').replace(/\D/g,'').length>7)?'Please write a full phone number or email, so we can reply.':!v('qo')&&!list.length&&!parts().length?'Please tell us what you need.':'';fail($('#er'),m);if(m)return;
@@ -267,7 +245,7 @@ function find(el){const k=el.dataset.find,i=$('input',el),out=$('.fr',el),MAX=24
 function playFilm(){const f=$('[data-film]'),i=document.createElement('iframe');i.src=`https://www.youtube-nocookie.com/embed/${FILM.yt}?autoplay=1&rel=0`;i.title=FILM.label;i.allow='autoplay; encrypted-media; fullscreen';i.allowFullscreen=true;f.replaceChildren(i);f.scrollIntoView({block:'nearest'})}
 function bind(r){$('[data-film] a')?.addEventListener('click',e=>{e.preventDefault();playFilm()});
  $('#mb').onclick=()=>$('#mb').setAttribute('aria-expanded',$('#nv').classList.toggle('open'));
- $$('.sz').forEach(sizing);$$('[data-on]').forEach(s=>$$(`[data-n="${s.dataset.on}"]`,s).forEach(g=>g.classList.add('on')));
+ $$('[data-on]').forEach(s=>$$(`[data-n="${s.dataset.on}"]`,s).forEach(g=>g.classList.add('on')));
  const lit=n=>$$('.mx [data-n]').forEach(e=>e.classList.toggle('on',e.dataset.n===n));$$('.mx [data-n]').forEach(e=>{e.addEventListener('pointerenter',()=>lit(e.dataset.n));if(e.tagName!=='A')e.addEventListener('click',()=>go(Object.keys(DR).find(k=>DR[k]==e.dataset.n)));else e.addEventListener('focus',()=>lit(e.dataset.n))});
  $$('[data-code]').forEach(f=>f.onsubmit=e=>{e.preventDefault();const q=norm($('input',f).value),p=PR.find(p=>norm(p.c)===q);if(p)return go(p.c.toLowerCase());if(q&&PR.some(p=>norm(p.c).includes(q))){store.set('q',$('input',f).value);return go('all-seals')}fail($('.err',f),q?'We have no seal with that code. Check the letters, or choose a type above.':'Type a code first.')});
  const ff=$('#ff');if(ff){const run=()=>{const q=norm(ff.value);let n=0;$$('.grid [data-c]').forEach(c=>{const ok=!q||norm(c.dataset.c).includes(q);c.style.display=ok?'':'none';n+=ok});$$('[data-fam]').forEach(d=>d.style.display=$$('[data-c]',d).some(c=>c.style.display!=='none')?'':'none');$('#fc').textContent=q?(n===1?'1 profile':n+' profiles'):'';$('#fn').hidden=n>0;const j=$('.jump');if(j)j.hidden=!!q};const q=/^all-seals$|-profiles$/.test(r)&&store.get('q','');if(q){ff.value=q;store.set('q','')}ff.oninput=run;run()}
